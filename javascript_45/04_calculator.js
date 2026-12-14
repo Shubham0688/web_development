@@ -1,6 +1,17 @@
-const x = 20;
+﻿const x = 20;
 const y = 5;
-console.log("Addition:", x + y);
-console.log("Subtraction:", x - y);
-console.log("Multiplication:", x * y);
-console.log("Division:", x / y);
+
+function calculate(a, b) {
+    if (b === 0) {
+        return "Division by zero is not allowed";
+    }
+
+    return {
+        addition: a + b,
+        subtraction: a - b,
+        multiplication: a * b,
+        division: a / b
+    };
+}
+
+console.log("Calculation result:", calculate(x, y));
