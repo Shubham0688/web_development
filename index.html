@@ -1,66 +1,127 @@
-<!DOCTYPE html>
-<html>
+﻿<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simple Interest Calculator</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            text-align: center;
-            margin-top: 50px;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
         }
 
         .container {
-            width: 300px;
-            margin: auto;
-            padding: 20px;
-            border: 2px solid black;
-            border-radius: 10px;
+            width: 90%;
+            max-width: 380px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e293b;
         }
 
         input {
-            width: 90%;
-            padding: 8px;
-            margin: 5px;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
         }
 
         button {
-            padding: 10px 20px;
+            width: 100%;
+            padding: 12px;
             margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
         }
 
-        h3 {
-            color: blue;
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .clear {
+            background: #64748b;
+        }
+
+        #result {
+            text-align: center;
+            margin-top: 18px;
+            color: #15803d;
+        }
+
+        #message {
+            text-align: center;
+            color: #dc2626;
         }
     </style>
 </head>
 <body>
-
-    <div class="container">
+    <main class="container">
         <h2>Simple Interest Calculator</h2>
 
-        <input type="number" id="principal" placeholder="Enter Principal"><br>
+        <input type="number" id="principal" placeholder="Enter Principal" min="0">
+        <input type="number" id="rate" placeholder="Enter Rate (%)" min="0">
+        <input type="number" id="time" placeholder="Enter Time (Years)" min="0">
 
-        <input type="number" id="rate" placeholder="Enter Rate (%)"><br>
+        <button onclick="calculateSI()">Calculate Interest</button>
+        <button class="clear" onclick="clearCalculator()">Clear</button>
 
-        <input type="number" id="time" placeholder="Enter Time (Years)"><br>
-
-        <button onclick="calculateSI()">Calculate</button>
-
-        <h3 id="result"></h3>
-    </div>
+        <h3 id="result" aria-live="polite"></h3>
+        <p id="message" aria-live="polite"></p>
+    </main>
 
     <script>
         function calculateSI() {
-            let p = parseFloat(document.getElementById("principal").value);
-            let r = parseFloat(document.getElementById("rate").value);
-            let t = parseFloat(document.getElementById("time").value);
+            const p = Number(document.getElementById("principal").value);
+            const r = Number(document.getElementById("rate").value);
+            const t = Number(document.getElementById("time").value);
+            const result = document.getElementById("result");
+            const message = document.getElementById("message");
 
-            let si = (p * r * t) / 100;
+            result.textContent = "";
+            message.textContent = "";
 
-            document.getElementById("result").innerHTML =
-                "Simple Interest = " + si;
+            const values = ["principal", "rate", "time"];
+
+            if (values.some(id => document.getElementById(id).value.trim() === "")) {
+                message.textContent = "Please fill in all fields.";
+                return;
+            }
+
+            if (p <= 0 || r < 0 || t <= 0) {
+                message.textContent = "Enter a positive principal and time, and a non-negative rate.";
+                return;
+            }
+
+            const si = (p * r * t) / 100;
+
+            result.textContent = "Simple Interest = " + si.toFixed(2);
+        }
+
+        function clearCalculator() {
+            document.getElementById("principal").value = "";
+            document.getElementById("rate").value = "";
+            document.getElementById("time").value = "";
+            document.getElementById("result").textContent = "";
+            document.getElementById("message").textContent = "";
         }
     </script>
-
 </body>
 </html>
