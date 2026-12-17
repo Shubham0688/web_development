@@ -1,0 +1,60 @@
+.box{
+    height:100px;
+    width:300px;
+    background-color: pink;
+
+    /* animation-name:fontAnimation; */
+    /* animation-name:colorAnimate; */
+    /* animation-name:widthAnimate;
+    animation-duration: 3s;
+    animation-timing-function: ease-in;
+    animation-delay: 0;
+    animation-iteration-count: infinite;
+    animation-direction: normal; */
+
+    /* ANIMATION SHORTHAND */
+    /* animation: widthAnimate 3s ease-in 0s infinite normal; */
+    animation: colAnimate 3s ease-in 0s infinite normal;
+    
+}
+
+
+/* @keyframes widthAnimate{ */
+@keyframes colAnimate{
+
+    /* from{ */
+    0%{
+        /* width:10px; */
+          background-color: green;
+    }
+    50%{
+        /* width:400px; */
+    background-color: yellow;
+    /* border-radius: 15px; */
+    }
+    80%{
+        background-color: red;
+    }
+    100%{
+        background-color: blue;
+    }
+}
+
+@keyframes fontAnimation{
+    from{
+        font-size:20px;
+    }
+    to{
+        font-size:40px;
+    }
+}
+
+/* @keyframes colorAnimate{
+from{
+  
+    
+}
+to{
+    background-color: blue;
+}
+} */
