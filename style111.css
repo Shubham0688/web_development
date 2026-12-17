@@ -1,0 +1,48 @@
+h1{
+    color:red;
+    background-color:black;
+}
+p{
+    color:red;
+    background-color: cornsilk;
+}
+button{
+    color:gold;
+    background-color: black;
+}
+
+
+
+
+
+
+h2{
+    color:orange;
+}
+button{
+    background-color:blue;
+    color:white;
+
+}
+p{
+    background-color:black;
+    color:white;
+}
+h3{
+    color:rgb(0,255,0);
+}
+h4{
+    color:rgb(234,0,254);
+}
+
+
+
+h5{
+    color:#000;
+}
+
+
+
+h6{
+    color:#ffff00;
+}
